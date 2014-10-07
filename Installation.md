@@ -1,6 +1,4 @@
-# Installation
-
-## Requirements
+# Requirements
 *This has only been tested on OS X. It will not work as-is on Windows.*
 
 1. Node.js & npm (via [Homebrew](http://brew.sh/#install): `brew install node`)
@@ -9,7 +7,7 @@
 4. grunt-cli (`npm install -g grunt-cli`)
 
 
-## Installation Overview
+# Installation Overview
 (after making sure you have the requirements setup)
 
 1. Setup your global HelperPress config file (`~\.helperpress`)
@@ -17,12 +15,12 @@
 1. Run `grunt`
 
 
-### Initializing a New Project
+## Initializing a New Project
 When starting a project from HelperPress, you should fork this repository. Then when running the installation steps above, HelperPress will recognize that this is a new project and run the `init_project` task in which you will be prompted for information about your project. This initializes the `helperpress.json` file, which stores configuration information about your project that will be committed to the repository. For more information about this and other configuration files, see [[Configuration]].
 
 Upon initializing your repository, WP will create a default user and save the credentials to `wp-default-user-creds.txt`.
 
-### Setting Up Your Local Dev Environment
+## Setting Up Your Local Dev Environment
 If `helperpress.json` exists in the directory (or was just created in the previous step) the script jumps in to the `build_dev` task, which will ask for your sudo password in order to have proper access to configure your hosts file and Apache. If you have not configured your apache settings in your `~.helperpress` file, HelperPress will not be able to complete this step.
 
 The output of this step is a `helperpress.local.json` file in which settings that are unique to your machine will be stored. This is where you should store all project-specific credentials. Again, see [[Configuration]] for more information.

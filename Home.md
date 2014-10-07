@@ -1,5 +1,3 @@
-# Introduction
-
 HelperPress is a tool for automating much of the WordPress development workflow.
 
 - **Environment Management** - Manages syncing data & wp-content between environments
@@ -9,16 +7,16 @@ HelperPress is a tool for automating much of the WordPress development workflow.
 - **Deployment** - Build & Deploy via rsync or WPE Git Push
 - **Automatic Versioning** - pushes and merges become versioned automatically.
 
-## [[Installation]]
+# Installation
 (after making sure you have the requirements setup)
 
 1. Setup your global HelperPress config file (`~\.helperpress`)
 1. Run `npm install` in the repo directory.
 1. Run `grunt`
 
-For more information, see [[Installation]]
+For more information, see full [[Installation]]
 
-## Requirements
+# Requirements
 *This has only been tested on OS X. It will not work as-is on Windows.*
 
 1. Node.js & npm (via [Homebrew](http://brew.sh/#install): `brew install node`)

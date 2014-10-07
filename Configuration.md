@@ -1,6 +1,4 @@
-# Configuration
-
-## Overview 
+# Overview 
 Before Grunt is initialized, four configuration files are loaded and combined into one giant config JSON object. The files in order of precedence (i.e. early files' settings will override latter ones):
 
 1. helperpress.local.json
@@ -10,7 +8,7 @@ Before Grunt is initialized, four configuration files are loaded and combined in
 
 For example, this means that if "uploads_sync" is defined in your global config file (`~/.helperpress`) and not defined in the project's config file, it will use the setting from the global config file. However, if it is set in both places, the project's setting will override the global setting.
 
-### Guide for Settings Definition Placement
+## Guide for Settings Definition Placement
 
 - If the information is unique to this repository, it'll go in helperpress.json or helperpress.local.json
 - Never commit usernames and passwords (i.e. keep them out of package.json and helperpress.json)
@@ -22,13 +20,13 @@ For example, this means that if "uploads_sync" is defined in your global config 
   **This Environment**                     | helperpress.local.json | ~/.helperpress
   **All Environments**                     | helperpress.json       | package.json*
 
-######* *package.json "config" object should really only be edited in the boilerplate.*
+###### *package.json "config" object should really only be edited in the boilerplate.*
 
 
 
-## Configuration Properties
+# Configuration Properties
 
-### Environments Overview
+## Environments Overview
 ```
 "environments": {
 	"local" : { ... }
@@ -42,7 +40,7 @@ The environments setting contains objects within it defining each environment. C
 
 There are several other environment-related settings that exist outside of the `"environments"` object:
 
-#### DB Master
+### DB Master
 ```
 "db_master": "development"
 ```
@@ -50,7 +48,7 @@ Default: *none*
 
 The environment whose uploads and database should be treated as master. This value gets used for shorthand migration tasks in which the environment is not explicitly stated.
 
-#### Uploads Sync Method
+### Uploads Sync Method
 ```
 "uploads_sync": "copy"
 ```
@@ -58,13 +56,13 @@ Default: *none*
 
 The method of uploading/downloading WP uploads
 
-##### `"copy"`
+#### `"copy"`
 Use each environments' `"migrate_uploads_method"` to move files up and down.
 
-##### `"rewrite"`
+#### `"rewrite"`
 Inserts a rewrite rule in WP's .htaccess file to rewrite all requests to the local uploads folder to `"db_master"`'s uploads directory
 
-#### Local Environment Alias
+### Local Environment Alias
 ```
 "alias_local_env": "production"
 ```
@@ -74,12 +72,12 @@ This setting is useful on build servers in which the local environment is one of
 
 
 
-### Individual Environments
+## Individual Environments
 Each individual environment should be defined within the `"environments"` setting.
 
 **The following settings should go within an individual environment definition.**
 
-#### Title
+### Title
 ```
 "title": "Client Dev Server"
 ```
@@ -87,7 +85,7 @@ Each individual environment should be defined within the `"environments"` settin
 
 A human-readable title that get's logged sometimes.
 
-#### Server SSH Settings (and SFTP)
+### Server SSH Settings (and SFTP)
 ```
 "ssh": {
 	"host": "dev01.40digits.net",
@@ -102,7 +100,7 @@ A human-readable title that get's logged sometimes.
 
 SSH information used for any `rsync` or `sftp` tasks. All fields besides `"host"` are optional. Omitted properties will (should) be inferred by the software. If not, please report a bug.
 
-#### Database Settings
+### Database Settings
 ```
 "db": {
 	"host": "127.0.0.1",
@@ -115,7 +113,7 @@ SSH information used for any `rsync` or `sftp` tasks. All fields besides `"host"
 
 These credentials are used in the generated `wp-config.php` file as well as in database operations that take place over SSH. Therefore the host address should be relative to the server.
 
-#### WordPress Path
+### WordPress Path
 ```
 "wp_path": "/var/www/my-wp-install"
 ```
@@ -123,7 +121,7 @@ These credentials are used in the generated `wp-config.php` file as well as in d
 
 The absolute path to your WordPress root folder. This value is used for the Search & Replace functionality as well as SSH tasks that reference the install directory.
 
-#### (S)FTP WordPress Path
+### (S)FTP WordPress Path
 ```
 "ftp_wp_path": "public_html"
 ```
@@ -131,7 +129,7 @@ Default: *value of "wp_path"*
 
 The base directory of your FTP or SFTP user. In other words, it's what your FTP editor considers to be "/". This value is used in FTP tasks. If your public html folder is the root of your SFTP user's directory (i.e. you are dumped into the public folder upon logging in via FTP), use `"."` as this value.
 
-#### Home URL
+### Home URL
 ```
 "home_url": "my-project.staging.ourcompany.net"
 ```
@@ -139,23 +137,23 @@ The base directory of your FTP or SFTP user. In other words, it's what your FTP 
 
 The home URL of your WP site. It is used to determine how to access the HelperPress WP Plugin as well as in the database migration search and replace.
 
-#### Deploy Method
+### Deploy Method
 ```
 "deploy_method": "rsync"
 ```
 
 The method HelperPress should use when running the deploy task.
 
-##### `"rsync"`
+#### `"rsync"`
 Use rsync over SSH to deploy WP core, plugins, and the theme.
 
-##### `"wpe"`
+#### `"wpe"`
 Clone the current repository from WPEngine, copy build files on top of it, commit the differences, and push. Note that this method required `"remote"` to be defined (see below.)
 
-##### `"none"`
+#### `"none"`
 Prevent `deploy` task from running.
 
-#### WPEngine Git Remote
+### WPEngine Git Remote
 ```
 "remote": "git@git.wpengine.com:production/sitename.git"
 ```
@@ -164,7 +162,7 @@ Prevent `deploy` task from running.
 The remote repository tracked by WPEngine.
 
 
-#### Uploads Migration Method
+### Uploads Migration Method
 ```
 "migrate_uploads_method": "rsync"
 ```
@@ -172,16 +170,16 @@ Default: `"none"`
 
 How HelperPress should migrate uploads to and from this environment.
 
-##### `"rsync"`
+#### `"rsync"`
 Use rsync over SSH.
 
-##### `"sftp"`
+#### `"sftp"`
 Copy every file every time over SFTP.
 
-##### `"none"`
+#### `"none"`
 Prevent `migrate_uploads` task from running.
 
-#### Database Migration Method
+### Database Migration Method
 ```
 "migrate_db_method": "ssh"
 ```
@@ -189,16 +187,16 @@ Default: `"none"`
 
 How HelperPress should migrate the database to and from this environment.
 
-##### `"ssh"`
+#### `"ssh"`
 Use `mysqldump` over SSH.
 
-##### `"plugin"`
+#### `"plugin"`
 Use a combination of SFTP and WP Plugin to move data.
 
-##### `"none"`
+#### `"none"`
 Prevent `migrate_db` task from running.
 
-#### HelperPress WordPress Plugin API Key
+### HelperPress WordPress Plugin API Key
 ```
 "hp_wp_api_key": "260e31ca38cfaa782666d16293ff9a9845e3a9271666"
 ```
@@ -207,7 +205,7 @@ Default: *none*
 This is the API key used to communicate with teh WordPress plugin. It gets set automatically via SFTP, so you should never need to set/unset this.
 
 
-### WordPress Settings
+## WordPress Settings
 ```
 "wp": {
 	"theme": {
@@ -232,7 +230,7 @@ This is the API key used to communicate with teh WordPress plugin. It gets set a
 
 These settings are related to the project's WordPress needs.
 
-#### Theme Settings
+### Theme Settings
 ```
 "wp": {
 	"theme": {
@@ -253,7 +251,7 @@ These settings are related to the project's WordPress needs.
 
 This setting is generated during the `init_repo` task based on responses to the prompt. It is used in placing the theme definition banner in `style.css`. Each setting is fairly self-explanatory, but more informatin can be found on [the theme development WordPress Codex page](http://codex.wordpress.org/Theme_Development#Theme_Stylesheet).
 
-#### WordPress Plugins
+### WordPress Plugins
 ```
 "wp": {
 	"plugins": [
@@ -273,7 +271,7 @@ This array contains all plugins for the repository. Each item in the array shoul
 Additionally, all files in the `custom_plugins` directory are copied/symlinked to builds, so custom plugins or altered plguins can live in there under source control. *Under no circumnstances should the WordPress Plugins page be used in the administration side.*
 
 
-### Apache Settings
+## Apache Settings
 ```
 "apache": {
 	"scheme": "vhost",
@@ -289,21 +287,21 @@ Additionally, all files in the `custom_plugins` directory are copied/symlinked t
 
 HelperPress configures your Apache and hosts settings so that your local environment is ready to go for you as soon as you install the project. Since this is probably the same for all projects, this settings should go in your global config file (`~/.helperpress`).
 
-#### Scheme
+### Scheme
 ```
 "scheme": "vhost"
 ```
 *Required*
 Do you use vhosts for each individual site or a subdirectory?
 
-##### `"vhost"`
+#### `"vhost"`
 HelperPress will setup a vhost configuration file & host entry for you.
 
-##### `"subdir"`
+#### `"subdir"`
 HelperPress will setup a symlink in your localhost root to your dev build.
 
 
-#### Virtual Host Directory
+### Virtual Host Directory
 ```
 "vhost_dir": "/etc/apache2/extra/vhosts"
 ```
@@ -312,7 +310,7 @@ HelperPress will setup a symlink in your localhost root to your dev build.
 HelperPress assumes you use a directory in which each vhost gets its own configuration file. It will automatically generate a vhost configuration file and place it in that directory. To set this up, add `Include /private/etc/apache2/extra/vhosts/*.conf` the end of your current vhost config file, and then create the directory you are including.
 
 
-#### Sites Directory
+### Sites Directory
 ```
 "sites_dir": "/User/me/Sites"
 ```
@@ -320,7 +318,7 @@ HelperPress assumes you use a directory in which each vhost gets its own configu
 
 The directory that you localhost root domain serves sites from. A symlink will be placed in here to your dev build.
 
-#### Logs Directory
+### Logs Directory
 ```
 "logs_dir": "/my-sites/logs"
 ```
@@ -328,7 +326,7 @@ The directory that you localhost root domain serves sites from. A symlink will b
 
 A logfile will be placed in here for your site's PHP logs.
 
-#### Use `a2ensite`
+### Use `a2ensite`
 ```
 "a2ensite": false
 ```
@@ -336,7 +334,7 @@ Default: `false`
 
 Indicate whether the `a2ensite` command should be run to enable vhost configurations like on Ubuntu
 
-#### Run Apache as a Service
+### Run Apache as a Service
 ```
 "as_service": false
 ```
@@ -344,7 +342,7 @@ Default: `false`
 
 Indicate whether Apache is being run as a service and should be reloaded that way. If false, `apache2ctl` will be used to restart Apache.
 
-#### URL Scheme
+### URL Scheme
 ```
 "url_scheme": "*.local"
 ```
@@ -353,7 +351,7 @@ Indicate whether Apache is being run as a service and should be reloaded that wa
 The scheme you use for local Virtual Hosts. The asterisk will be replaced with the slug of the project.
 
 
-### Browser Support
+## Browser Support
 ```
 "browser_support": ["last 2 version", "ie 9"] 
 ```
