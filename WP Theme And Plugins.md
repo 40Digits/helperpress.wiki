@@ -1,4 +1,4 @@
-```
+```js
 "wp": {
 	"theme": {
 		"slug": "wp-theme",
@@ -23,7 +23,7 @@
 These settings are related to the project's WordPress needs.
 
 # Theme Settings
-```
+```js
 "wp": {
 	"theme": {
 		"slug": "wp-theme",
@@ -44,7 +44,7 @@ These settings are related to the project's WordPress needs.
 This setting is generated during the `init_repo` task based on responses to the prompt. It is used in placing the theme definition banner in `style.css`. Each setting is fairly self-explanatory, but more informatin can be found on [the theme development WordPress Codex page](http://codex.wordpress.org/Theme_Development#Theme_Stylesheet).
 
 # WordPress Plugins
-```
+```js
 "wp": {
 	"plugins": [
 		"akismet",

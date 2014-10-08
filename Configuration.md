@@ -29,3 +29,112 @@ For example, this means that if "uploads_sync" is defined in your global config 
 - [[WP Theme And Plugins]]
 - [[Apache]]
 - [[Browser Support]]
+
+# Example Config Files
+The following are examples of each type of file and what kind of properties might go therein.
+
+### helperpress.json
+```json
+{
+  "wp": {
+    "theme": {
+      "slug": "super-brochure-site",
+      "name": "Super Brochure Site",
+      "desc": "A custom theme for a company that will sell you all kinds of wonderful things."
+    },
+    "plugins": [
+      "wordpress-seo",
+      "relevanssi",
+      "http://thebyob.com/downloads/gravity-forms-auto-placeholders/gravity-forms-auto-placeholders.zip",
+      "post-types-order",
+      "regenerate-thumbnails",
+      "wordpress-seo",
+      "wp-pagenavi"
+    ]
+  },
+  "environments": {
+    "development": {
+      "db": {
+        "database": "super-broch"
+      },
+      "home_url": "sbs.dev-server.coolwebsites.net",
+      "wp_path": "/vhosts/sbs/www"
+    },
+    "staging": {
+      "db": {
+        "database": "wp_super_broch"
+      },
+      "ssh": {
+        "host": "super-broch.wpengine.com"
+      },
+      "home_url": "super-broch.wpengine.com",
+      "wp_path": "/nas/wp/www/cluster-10499/super-broch",
+      "ftp_wp_path": ".",
+      "deploy_method": "wpe",
+      "remote": "git@git.wpengine.com:production/super-broch.git",
+      "migrate_uploads_method": "sftp",
+      "migrate_db_method": "plugin"
+    }
+  },
+  "db_master" : "development"
+}
+```
+
+### helperpress.local.json
+```json
+{
+  "environments": {
+    "local": {
+      "db": {
+        "database": "super-brochure-site"
+      },
+      "wp_path": "/Users/chuckmo/git-projects/super-brochure-site/www",
+      "home_url": "super-brochure-site.lh"
+    }
+  },
+
+  "uploads_sync": "copy"
+}
+```
+
+### ~/.helperpress
+```json
+{
+  "environments": {
+    "local": {
+      "title": "Local",
+      "deploy": "none",
+      "db": {
+        "host": "127.0.0.1",
+        "user": "root",
+        "pass": "mysupersecurerootpass"
+      }
+    },
+    "development": {
+      "title": "Dev01",
+      "db": {
+        "host": "127.0.0.1",
+        "pass": "8jkhd89nfgks",
+        "user": "dev-db-user"
+      },
+      "ssh": {
+        "host": "dev-server.coolwebsites.net",
+        "user": "chuckmo",
+        "keyfile": "/Users/chuckmo/.ssh/id_rsa"
+      },
+      "deploy_method": "none",
+      "migrate_uploads_method": "rsync",
+      "migrate_db_method": "ssh"
+    }
+  },
+
+  "apache": {
+    "scheme": "vhost",
+    "vhost_dir": "/etc/apache2/extra/vhosts",
+    "logs_dir": "/Users/chuckmo/Sites/-logs",
+    "url_scheme": "*.lh"
+  },
+
+  "uploads_sync": "rewrite"
+}
+```

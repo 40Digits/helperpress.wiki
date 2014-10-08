@@ -1,4 +1,4 @@
-```
+```js
 "environments": {
 	"local" : { ... }
 	"staging" : { ... }
@@ -12,7 +12,7 @@ The environments setting contains objects within it defining each environment. C
 There are several other environment-related settings that exist outside of the `"environments"` object:
 
 # DB Master
-```
+```js
 "db_master": "development"
 ```
 Default: *none*
@@ -20,7 +20,7 @@ Default: *none*
 The environment whose uploads and database should be treated as master. This value gets used for shorthand migration tasks in which the environment is not explicitly stated.
 
 # Uploads Sync Method
-```
+```js
 "uploads_sync": "copy"
 ```
 Default: *none*
@@ -33,7 +33,7 @@ The method of uploading/downloading WP uploads
 `"rewrite"`: Inserts a rewrite rule in WP's .htaccess file to rewrite all requests to the local uploads folder to `"db_master"`'s uploads directory
 
 # Local Environment Alias
-```
+```js
 "alias_local_env": "production"
 ```
 Default: *none*
@@ -48,7 +48,7 @@ Each individual environment should be defined within the `"environments"` settin
 **The following settings should go within an individual environment definition.**
 
 # Title
-```
+```js
 "title": "Client Dev Server"
 ```
 *required*
@@ -56,7 +56,7 @@ Each individual environment should be defined within the `"environments"` settin
 A human-readable title that gets logged sometimes.
 
 # Server SSH Settings (and SFTP)
-```
+```js
 "ssh": {
 	"host": "dev01.40digits.net",
 	"port": 22,
@@ -71,7 +71,7 @@ A human-readable title that gets logged sometimes.
 SSH information used for any `rsync` or `sftp` tasks. All fields besides `"host"` are optional. Omitted properties will (should) be inferred by the software. If not, please report a bug.
 
 # Database Settings
-```
+```js
 "db": {
 	"host": "127.0.0.1",
 	"pass": "password",
@@ -92,7 +92,7 @@ These credentials are used in the generated `wp-config.php` file as well as in d
 The absolute path to your WordPress root folder. This value is used for the Search & Replace functionality as well as SSH tasks that reference the install directory.
 
 # (S)FTP WordPress Path
-```
+```js
 "ftp_wp_path": "public_html"
 ```
 Default: *value of "wp_path"*
@@ -100,7 +100,7 @@ Default: *value of "wp_path"*
 The base directory of your FTP or SFTP user. In other words, it's what your FTP editor considers to be "/". This value is used in FTP tasks. If your public html folder is the root of your FTP user's directory (i.e. you are dumped into the public folder upon logging in via FTP), use `"."` as this value.
 
 # Home URL
-```
+```js
 "home_url": "my-project.staging.ourcompany.net"
 ```
 *required*
@@ -108,7 +108,7 @@ The base directory of your FTP or SFTP user. In other words, it's what your FTP 
 The home URL of your WP site. It is used to determine how to access the HelperPress WP Plugin as well as in the database migration search and replace.
 
 # Deploy Method
-```
+```js
 "deploy_method": "rsync"
 ```
 
@@ -122,7 +122,7 @@ The method HelperPress should use when running the deploy task.
 `"none"`: Prevent `deploy` task from running.
 
 # WPEngine Git Remote
-```
+```js
 "remote": "git@git.wpengine.com:production/sitename.git"
 ```
 *optional, unless `"deploy_method"` is set to "wpe"*
@@ -131,7 +131,7 @@ The remote repository tracked by WPEngine.
 
 
 # Uploads Migration Method
-```
+```js
 "migrate_uploads_method": "rsync"
 ```
 Default: `"none"`
@@ -146,7 +146,7 @@ How HelperPress should migrate uploads to and from this environment.
 `"none"`: Prevent `migrate_uploads` task from running.
 
 # Database Migration Method
-```
+```js
 "migrate_db_method": "ssh"
 ```
 Default: `"none"`
@@ -161,7 +161,7 @@ How HelperPress should migrate the database to and from this environment.
 `"none"`: Prevent `migrate_db` task from running.
 
 # HelperPress WordPress Plugin API Key
-```
+```js
 "hp_wp_api_key": "260e31ca38cfaa782666d16293ff9a9845e3a9271666"
 ```
 Default: *none*
