@@ -20,11 +20,10 @@ HelperPress configures your Apache and hosts settings so that your local environ
 *Required*
 Do you use vhosts for each individual site or a subdirectory?
 
-## `"vhost"`
-HelperPress will setup a vhost configuration file & host entry for you.
+## Values
+`"vhost"`: HelperPress will setup a vhost configuration file & host entry for you.
 
-## `"subdir"`
-HelperPress will setup a symlink in your localhost root to your dev build.
+`"subdir"`: HelperPress will setup a symlink in your localhost root to your dev build.
 
 
 # Virtual Host Directory

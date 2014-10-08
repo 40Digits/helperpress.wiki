@@ -25,4 +25,7 @@ For example, this means that if "uploads_sync" is defined in your global config 
 
 
 # Configuration Properties
-
+[[Environment Management]]
+[[WP Theme And Plugins]]
+[[Apache]]
+[[Browser Support]]
