@@ -28,9 +28,9 @@ Default: *none*
 The method of uploading/downloading WP uploads
 
 ## Values
-`"copy"`: Use each environments' `"migrate_uploads_method"` to move files up and down.
+**"copy"**: Use each environments' `"migrate_uploads_method"` to move files up and down.
 
-`"rewrite"`: Inserts a rewrite rule in WP's .htaccess file to rewrite all requests to the local uploads folder to `"db_master"`'s uploads directory
+**"rewrite"**: Inserts a rewrite rule in WP's .htaccess file to rewrite all requests to the local uploads folder to `"db_master"`'s uploads directory
 
 # Local Environment Alias
 ```js
@@ -115,11 +115,11 @@ The home URL of your WP site. It is used to determine how to access the HelperPr
 The method HelperPress should use when running the deploy task.
 
 ## Values
-`"rsync"`: Use rsync over SSH to deploy WP core, plugins, and the theme.
+**"rsync"**: Use rsync over SSH to deploy WP core, plugins, and the theme.
 
-`"wpe"`: Clone the current repository from WPEngine, copy build files on top of it, commit the differences, and push. Note that this method required `"remote"` to be defined (see below.)
+**"wpe"**: Clone the current repository from WPEngine, copy build files on top of it, commit the differences, and push. Note that this method required `"remote"` to be defined (see below.)
 
-`"none"`: Prevent `deploy` task from running.
+**"none"**: Prevent `deploy` task from running.
 
 # WPEngine Git Remote
 ```js
@@ -139,11 +139,11 @@ Default: `"none"`
 How HelperPress should migrate uploads to and from this environment.
 
 ## Values
-`"rsync"`: Use rsync over SSH.
+**"rsync"**: Use rsync over SSH.
 
-`"sftp"`: Copy every file every time over SFTP.
+**"sftp"**: Copy every file every time over SFTP.
 
-`"none"`: Prevent `migrate_uploads` task from running.
+**"none"**: Prevent `migrate_uploads` task from running.
 
 # Database Migration Method
 ```js
@@ -154,11 +154,11 @@ Default: `"none"`
 How HelperPress should migrate the database to and from this environment.
 
 ## Values
-`"ssh"`: Use `mysqldump` over SSH.
+**"ssh"**: Use `mysqldump` over SSH.
 
-`"plugin"`: Use a combination of SFTP and WP Plugin to move data.
+**"plugin"**: Use a combination of SFTP and WP Plugin to move data.
 
-`"none"`: Prevent `migrate_db` task from running.
+**"none"**: Prevent `migrate_db` task from running.
 
 # HelperPress WordPress Plugin API Key
 ```js
