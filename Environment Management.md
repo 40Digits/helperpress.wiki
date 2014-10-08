@@ -53,7 +53,7 @@ Each individual environment should be defined within the `"environments"` settin
 ```
 *required*
 
-A human-readable title that get's logged sometimes.
+A human-readable title that gets logged sometimes.
 
 # Server SSH Settings (and SFTP)
 ```
@@ -97,7 +97,7 @@ The absolute path to your WordPress root folder. This value is used for the Sear
 ```
 Default: *value of "wp_path"*
 
-The base directory of your FTP or SFTP user. In other words, it's what your FTP editor considers to be "/". This value is used in FTP tasks. If your public html folder is the root of your SFTP user's directory (i.e. you are dumped into the public folder upon logging in via FTP), use `"."` as this value.
+The base directory of your FTP or SFTP user. In other words, it's what your FTP editor considers to be "/". This value is used in FTP tasks. If your public html folder is the root of your FTP user's directory (i.e. you are dumped into the public folder upon logging in via FTP), use `"."` as this value.
 
 # Home URL
 ```
