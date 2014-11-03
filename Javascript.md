@@ -2,6 +2,4 @@
 
 # Selectors
 
-# Bower
-
 # Browserify

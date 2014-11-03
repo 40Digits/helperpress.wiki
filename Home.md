@@ -2,7 +2,7 @@ HelperPress is a tool for automating much of the WordPress development workflow.
 
 - **[[Environment Management]]** - Manages syncing data & wp-content between environments
 - **[[Asset Optimization]]** - Comes loaded with Grunt tasks that optimize CSS, Javascript, and Images.
-- **[[Dependency Management]]** - Automates working with WP-CLI, Bower, and Composer to minimize extraneous committed code and simplify update process
+- **[[Dependency Management]]** - Automates working with WP-CLI and Composer to minimize extraneous committed code and simplify update process
 - **[[Automatically Configure Apache & Hosts|Apache]]** Automagically configures Apache virtualhosts and hosts for local development
 - **[[Deployment]]** - Build & Deploy via rsync or WPE Git Push
 - **Automatic Versioning** *(coming soon)* - pushes and merges become versioned automatically.

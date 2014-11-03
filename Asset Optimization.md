@@ -12,7 +12,6 @@ grunt.registerTask( 'build_dist_assets', [
 	'autoprefixer:cmq',
 
 	// JS
-	'browserifyBower',
 	'browserify',
 	'uglify:browserify',
 
@@ -39,15 +38,10 @@ Source: `/grunt/configs/css/autoprefixer.js`
 [Autoprefixer](https://github.com/nDmitry/grunt-autoprefixer) runs through the CSS file and adds the appropriate prefixes to make sure CSS3 will work in legacy browsers.
 
 # Javascript
-### browserifyBower
-Source: `/grunt/configs/js/browserifyBower.js`
-
-[BrowserifyBower](https://www.npmjs.org/package/grunt-browserify-bower) will wrap up your Bower packages and prep them for use in other Browserify modules.
-
 ### browserify
 Source: `/grunt/configs/js/browserify.js`
 
-Browserify browserifies.
+[Browserify](http://browserify.org/) browserifies.
 
 ### uglify:browserify
 Source: `/grunt/configs/js/uglify.js`

@@ -42,7 +42,7 @@ This setting is useful on build servers in which the local environment is one of
 
 
 
- Individual Environments
+# Individual Environments
 Each individual environment should be defined within the `"environments"` setting.
 
 **The following settings should go within an individual environment definition.**
