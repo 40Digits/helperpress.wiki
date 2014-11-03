@@ -11,7 +11,7 @@ The following are the primary HelperPress-centric tasks that will be most used.
 - [[deploy]]
 - [[wp_uploads_rewrite]]
 
-# Task Auto-loading
+# Task Autoloading
 Under the hood, our Gruntfile intelligently loads Grunt tasks by parsing `package.json`'s `dependencies` and `dev-dependencies` settings for any package beginning with "grunt-".
 
 # Config Autoloading
