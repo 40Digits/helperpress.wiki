@@ -1,5 +1,6 @@
 ```js
 "wp": {
+	"version": "3.9",
 	"theme": {
 		"slug": "wp-theme",
 		"name": "Client's Site",
@@ -21,6 +22,16 @@
 *Required*
 
 These settings are related to the project's WordPress needs.
+
+# WordPress Version
+```js
+"wp": {
+	"version": "3.9"
+}
+```
+Default: *empty*
+
+Omitting this setting will always use the most recent version of WP. Note that WP-CLI is only compatible with 3.5.2 or later, therefore HelperPress will also not work correctly.
 
 # Theme Settings
 ```js
