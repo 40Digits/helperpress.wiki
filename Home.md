@@ -9,18 +9,16 @@ HelperPress is a tool for automating much of the WordPress development workflow.
 
 
 # Requirements
-*This has only been tested on OS X. It will not work as-is on Windows. It will maybe work on \*nix OSes*
+*This has only been tested on OS X. It will not work as-is on Windows. It will maybe work on \*nix*
 
-1. Node.js & npm (via [Homebrew](http://brew.sh/#install): `brew install node`)
+1. Node.js & npm
 2. [Composer](https://getcomposer.org/doc/00-intro.md#globally-on-osx-via-homebrew-)
-3. `mysql` CLI command (seriously, open up a console and run `mysql` to make sure it's in your $PATH)
+3. `mysql` in your $PATH
 4. grunt-cli (`npm install -g grunt-cli`)
 
-# [[Installation]]
-(after making sure you have the requirements setup)
-
+# Quick Start
 1. Setup your [[global HelperPress config file|Configuration]] (`~\.helperpress`)
 1. Run `npm install` in the repo directory.
 1. Run `grunt`
 
-For more information, see full [[Installation]]
+For more information, see full [[Installation]] docs.
