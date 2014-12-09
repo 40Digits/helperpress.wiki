@@ -10,9 +10,14 @@
 # Installation Overview
 (after making sure you have the requirements setup)
 
-1. Setup your global HelperPress config file (`~\.helperpress`)
+## Method 1
 1. Run `npm install` in the repo directory.
-1. Run `grunt`
+2. Run `grunt init_project` for setup options.
+
+## Method 2
+1. Setup your global HelperPress config file (`~\.helperpress`)
+2. Run `npm install` in the repo directory.
+3. Run `grunt`
 
 
 ## Initializing a New Project
