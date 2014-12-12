@@ -26,6 +26,6 @@ When starting a project from HelperPress, you should fork this repository. Then 
 Upon initializing your repository, WP will create a default user and save the credentials to `wp-default-user-creds.txt`.
 
 ## Setting Up Your Local Dev Environment
-If `helperpress.json` exists in the directory (or was just created in the previous step) the script jumps in to the `build_dev` task, which will ask for your sudo password in order to have proper access to configure your hosts file and Apache. If you have not configured your apache settings in your `~.helperpress` file, HelperPress will not be able to complete this step.
+If `helperpress.json` exists in the directory (or was just created in the previous step) the script jumps in to the `build_dev` task, which will ask for your sudo password in order to have proper access to configure your hosts file and Apache. If you have not configured your apache settings in your `~/.helperpress` file, HelperPress will not be able to complete this step.
 
 The output of this step is a `helperpress.local.json` file in which settings that are unique to your machine will be stored. This is where you should store all project-specific credentials. Again, see [[Configuration]] for more information.
