@@ -13,17 +13,17 @@ $ hp --help
     deploy [environment]            Deploy current checked-out code to environment. [<current branch>]
 ```
 
-## Initialize Project
+### Initialize Project
 `hp init`
 
-Initialize a HelperPress project in the current directory.
+Initialize a HelperPress project in the current directory. Interactively creates your project's `helperpress.json` file.
 
-## Build WordPress Installation
+### Build WordPress Installation
 `hp build [build-type]`
 
 Build a full WordPress install based on build type (dev or dist) in current project.
 
-### [build-type]
+#### [build-type]
 Specify the type of WordPress build.
 *Default: dist*
 
@@ -31,12 +31,12 @@ Specify the type of WordPress build.
 
 **dist**: This build type generates a WordPress install ready for production. It will execute your build tool as defined in your configuration and copy the theme distributable source to the install.
 
-## Migrate Down (Pull)
+### Migrate Down (Pull)
 `hp pull [data-type] [environment]`
 
 Pulls down the remote WP data type (db, uploads or both) from specified environment.
 
-### [data-type]
+#### [data-type]
 Specify the type of data to migrate.
 *Default: both*
 
@@ -46,21 +46,21 @@ Specify the type of data to migrate.
 
 **both**: The whole shebang.
 
-### [environment]
+#### [environment]
 The environment to migrate to.
 *Default: _master ("_master" is a special alias that resolves to whichever environment is defined as `db_master`)*
 
 
-## Migrate Up (Push)
+### Migrate Up (Push)
 `hp push [data-type] [environment]`
 
 Push up the remote WP data type (db, uploads or both) to specified environment. See argument descriptions for Migrate Down above.
 
-## Deploy
+### Deploy
 `hp deploy [environment]`
 
 Deploy currently checked-out code to environment.
 
-### [environment]
+#### [environment]
 The environment to deploy to.
 *Default: the current Git branch's corresponding environment*

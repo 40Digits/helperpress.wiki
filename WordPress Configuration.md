@@ -23,7 +23,7 @@
 
 These settings are related to the project's WordPress needs.
 
-# WordPress Version
+### WordPress Version
 ```js
 "wp": {
 	"version": "3.9"
@@ -31,9 +31,9 @@ These settings are related to the project's WordPress needs.
 ```
 Default: *empty*
 
-Omitting this setting will always use the most recent version of WP. Note that WP-CLI is only compatible with 3.5.2 or later, therefore HelperPress will also not work correctly.
+Omitting this setting will always use the most recent version of WP. Note that WP-CLI is only compatible with 3.5.2 or later, therefore HelperPress will also not work correctly on earler versions.
 
-# Theme Settings
+### Theme Settings
 ```js
 "wp": {
 	"theme": {
@@ -54,7 +54,7 @@ Omitting this setting will always use the most recent version of WP. Note that W
 
 This setting is generated during the `init_repo` task based on responses to the prompt. It is used in placing the theme definition banner in `style.css`. Each setting is fairly self-explanatory, but more informatin can be found on [the theme development WordPress Codex page](http://codex.wordpress.org/Theme_Development#Theme_Stylesheet).
 
-# WordPress Plugins
+### WordPress Plugins
 ```js
 "wp": {
 	"plugins": [
