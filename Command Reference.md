@@ -48,7 +48,7 @@ Specify the type of data to migrate.
 
 ### [environment]
 The environment to migrate to.
-**Default: _master ("_master" is a special alias that resolves to whichever environment is defined as `db_master`)**
+*Default: _master ("_master" is a special alias that resolves to whichever environment is defined as `db_master`)*
 
 
 ## Migrate Up (Push)
@@ -63,4 +63,4 @@ Deploy currently checked-out code to environment.
 
 ### [environment]
 The environment to deploy to.
-**Default: the current Git branch's corresponding environment**
+*Default: the current Git branch's corresponding environment*
