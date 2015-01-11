@@ -5,7 +5,7 @@
 - [[Apache]]
 
 # Configuration Files
-There are 4 configuration files extended into one giant config JSON object. The files in order of precedence (i.e. late files' settings will override latter ones):
+There are 4 configuration files extended into one giant config JSON object. The files in order of precedence (i.e. earlier files' settings will override latter ones):
 
 1. helperpress.local.json
 2. helperpress.json
