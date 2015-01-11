@@ -1,5 +1,0 @@
-# Bower
-
-# Composer
-
-# WP-CLI

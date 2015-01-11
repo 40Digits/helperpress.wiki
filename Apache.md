@@ -47,7 +47,7 @@ The directory that you localhost root domain serves sites from. A symlink will b
 ```js
 "logs_dir": "/my-sites/logs"
 ```
-*required, and the directory must already exist*
+*Required, and the directory must already exist*
 
 A logfile will be placed in here for your site's PHP logs.
 

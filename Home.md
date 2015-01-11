@@ -1,24 +1,25 @@
-HelperPress is a tool for automating much of the WordPress development workflow.
+HelperPress
+======================
+A CLI tool for automating & simplifying much of the WordPress multi-environment workflow.
 
-- **[[Environment Management]]** - Manages syncing data & wp-content between environments
-- **[[Asset Optimization]]** - Comes loaded with Grunt tasks that optimize CSS, Javascript, and Images.
-- **[[Dependency Management]]** - Automates working with WP-CLI and Composer to minimize extraneous committed code and simplify update process
-- **[[Automatically Configure Apache & Hosts|Apache]]** Automagically configures Apache virtualhosts and hosts for local development
-- **[[Deployment]]** - Build & Deploy via rsync or WPE Git Push
-- **Automatic Versioning** *(coming soon)* - pushes and merges become versioned automatically.
+- **Simplified Source Control** - Only track your theme's source. Use config files for everything else.
+- **Environment Management** - Migrates database & uploads between environments
+- **Automatically Configure Apache & Hosts** - Automagically configures Apache virtualhosts and hosts for local development
+- **Deployment** - Build & Deploy via rsync or Git
 
 
-# Requirements
-*This has only been tested on OS X. It will not work as-is on Windows. It will maybe work on \*nix*
+## Requirements
+*This has only been tested on OS X. It will not work as-is on Windows. It will maybe work on nix*
 
 1. Node.js & npm
-2. [Composer](https://getcomposer.org/doc/00-intro.md#globally-on-osx-via-homebrew-)
+2. [Composer](https://getcomposer.org/)
 3. `mysql` in your $PATH
-4. grunt-cli (`npm install -g grunt-cli`)
 
-# Quick Start
-1. Setup your [[global HelperPress config file|Configuration]] (`~\.helperpress`)
-1. Run `npm install` in the repo directory.
-1. Run `grunt`
+## Installation
+1. Install HelperPress globally via npm: `npm install helperpress -g`.
+1. Setup your [global HelperPress config file](https://github.com/40Digits/helperpress/wiki/Configuration) (`~\.helperpress`)
 
-For more information, see full [[Installation]] docs.
+## Use
+1. Run `hp init` in your project's repo to get started.
+
+See [[Command Reference]] for a list of commands, or use `hp --help`

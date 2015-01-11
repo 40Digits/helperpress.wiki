@@ -1,3 +1,9 @@
+# Configuration Properties
+- [[Project Settings]]
+- [[Environment Management]]
+- [[WordPress Configuration]]
+- [[Apache]]
+
 # Configuration Files
 There are 4 configuration files extended into one giant config JSON object. The files in order of precedence (i.e. late files' settings will override latter ones):
 
@@ -15,18 +21,12 @@ For example, this means that if "uploads_sync" is defined in your global config 
   **All Environments**                     | helperpress.json          | package.json
 
 
-- *package.json* "config" object should only be edited in your upstream repository (the one you fork for each project) to set defaults.
+- *package.json* "config" object is useful if you have a boilerplate theme you always fork from for new projects.
 - If the configuration is exclusive to this project, it should go in *helperpress.json* or *helperpress.local.json*
 - Only keep sensitive credentials in *helperpress.local.json* & *~/.helperpress* so it won't be committed to source control.
 - If a setting gets reused across multiple sites, such as your local environment setup or development environment creds, it should go in ~/.helperpress
 
 
-
-# Configuration Properties
-- [[Environment Management]]
-- [[WP Theme And Plugins]]
-- [[Apache]]
-- [[Browser Support]]
 
 # Example Config Files
 The following are examples of each type of file and what kind of properties might go therein.
@@ -34,7 +34,13 @@ The following are examples of each type of file and what kind of properties migh
 ### helperpress.json
 ```json
 {
+  "theme_path": "./dist/theme",
+  "css_path": "./src/theme/sass/style.scss",
+  "build_cmd": "gulp build",
+  "build_cmd_dir": "./src",
+  "build_dir": "www",
   "wp": {
+    "version": "4.1",
     "theme": {
       "slug": "super-brochure-site",
       "name": "Super Brochure Site",
