@@ -6,7 +6,8 @@ $ hp --help
 
   Commands:
 
-    init                            Initialize a HelperPress project in the current directory.
+    init [options]                  Initialize a HelperPress project in the current directory & install it.
+    install                         Generate local config, migrate data in, build a WP install and configure Apache to serve it.
     build [build-type]              Build a full WordPress install based on build type (dev or dist) in current project. [dist]
     pull [data-type] [environment]  Pulls down the remote WP data type (db, uploads or both) from specified environment. [both] [_master]
     push [data-type] [environment]  Push up the remote WP data type (db, uploads or both) to specified environment. [both] [_master]
@@ -18,12 +19,22 @@ $ hp --help
 
 Initialize a HelperPress project in the current directory. Interactively creates your project's `helperpress.json` file.
 
+#### Options
+`--skip-install`
+
+Exit after creating the project's configuration file.
+
+### Install Project
+`hp install`
+
+Generate local config, migrate data in, build a WP install and configure Apache to serve it.
+
 ### Build WordPress Installation
 `hp build [build-type]`
 
 Build a full WordPress install based on build type (dev or dist) in current project.
 
-#### [build-type]
+###### [build-type]
 Specify the type of WordPress build.
 *Default: dist*
 
@@ -36,7 +47,7 @@ Specify the type of WordPress build.
 
 Pulls down the remote WP data type (db, uploads or both) from specified environment.
 
-#### [data-type]
+###### [data-type]
 Specify the type of data to migrate.
 *Default: both*
 
@@ -46,7 +57,7 @@ Specify the type of data to migrate.
 
 **both**: The whole shebang.
 
-#### [environment]
+###### [environment]
 The environment to migrate to.
 *Default: _master ("_master" is a special alias that resolves to whichever environment is defined as `db_master`)*
 
@@ -61,6 +72,6 @@ Push up the remote WP data type (db, uploads or both) to specified environment. 
 
 Deploy currently checked-out code to environment.
 
-#### [environment]
+###### [environment]
 The environment to deploy to.
 *Default: the current Git branch's corresponding environment*
